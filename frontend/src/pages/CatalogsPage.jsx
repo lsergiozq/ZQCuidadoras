@@ -278,7 +278,7 @@ export default function CatalogsPage({ caregivers, setCaregivers, elders, setEld
             <button style={{ ...css.btn(), marginLeft: "auto", fontSize: isMobile ? 13 : 14, padding: isMobile ? "8px 14px" : "10px 20px" }} onClick={() => openCaregiver()}>+ Nova</button>
           </div>
           <div style={{ ...css.card, overflowX: "auto" }}>
-            <table style={css.table}>
+            <table style={{ ...css.table, minWidth: 640 }}>
               <thead><tr>{["Nome", "PIX", "Hora Avulsa", "Login", "Serviços", "Status", "Ações"].map((label) => <th key={label} style={css.th}>{label}</th>)}</tr></thead>
               <tbody>
                 {caregivers.length === 0 && <tr><td colSpan={7} style={{ ...css.td, color: G.muted, textAlign: "center", padding: 32 }}>Nenhuma cuidadora cadastrada</td></tr>}
@@ -306,7 +306,7 @@ export default function CatalogsPage({ caregivers, setCaregivers, elders, setEld
             <button style={{ ...css.btn(G.teal), marginLeft: "auto", fontSize: isMobile ? 13 : 14, padding: isMobile ? "8px 14px" : "10px 20px" }} onClick={() => openElder()}>+ Novo</button>
           </div>
           <div style={{ ...css.card, overflowX: "auto" }}>
-            <table style={css.table}>
+            <table style={{ ...css.table, minWidth: 300 }}>
               <thead><tr>{["Nome", "Status", "Ações"].map((label) => <th key={label} style={css.th}>{label}</th>)}</tr></thead>
               <tbody>
                 {elders.length === 0 && <tr><td colSpan={3} style={{ ...css.td, color: G.muted, textAlign: "center", padding: 32 }}>Nenhum idoso cadastrado</td></tr>}
@@ -324,7 +324,7 @@ export default function CatalogsPage({ caregivers, setCaregivers, elders, setEld
             <button style={{ ...css.btn(G.purple), marginLeft: "auto", fontSize: isMobile ? 13 : 14, padding: isMobile ? "8px 14px" : "10px 20px" }} onClick={() => openServiceType()}>+ Novo</button>
           </div>
           <div style={{ ...css.card, overflowX: "auto" }}>
-            <table style={css.table}>
+            <table style={{ ...css.table, minWidth: 500 }}>
               <thead><tr>{["Serviço", "Código", "Regras", "Status", "Ações"].map((label) => <th key={label} style={css.th}>{label}</th>)}</tr></thead>
               <tbody>
                 {serviceTypes.length === 0 && <tr><td colSpan={5} style={{ ...css.td, color: G.muted, textAlign: "center", padding: 32 }}>Nenhum tipo de serviço cadastrado</td></tr>}
@@ -345,7 +345,7 @@ export default function CatalogsPage({ caregivers, setCaregivers, elders, setEld
             Admins marcados como Bootstrap vieram da configuração inicial do ambiente. O username deles permanece travado aqui para evitar duplicidade numa nova inicialização.
           </div>
           <div style={{ ...css.card, overflowX: "auto" }}>
-            <table style={css.table}>
+            <table style={{ ...css.table, minWidth: 500 }}>
               <thead><tr>{["Usuário", "Nome", "Origem", "Status", "Ações"].map((label) => <th key={label} style={css.th}>{label}</th>)}</tr></thead>
               <tbody>
                 {adminsLoading && <tr><td colSpan={5} style={{ ...css.td, color: G.muted, textAlign: "center", padding: 32 }}>Carregando admins...</td></tr>}

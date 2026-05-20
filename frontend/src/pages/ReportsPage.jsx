@@ -96,7 +96,7 @@ export default function ReportsPage({ caregivers, elders }) {
       </div>
       <ErrorBanner msg={error} />
       <div style={{ ...css.grid(isMobile ? 1 : 2), marginBottom: 16 }}>
-        <div style={css.card}>
+        <div style={{ ...css.card, minWidth: 0 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center", marginBottom: 12, flexWrap: "wrap" }}>
             <h2 style={{ ...css.h2, margin: 0 }}>Relatório por Idoso</h2>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -110,7 +110,7 @@ export default function ReportsPage({ caregivers, elders }) {
             <Field label="Idoso"><select style={css.select} value={measurementFilter.elder_id} onChange={(event) => setMeasurementFilter({ ...measurementFilter, elder_id: event.target.value })}><option value="">Todos</option>{elders.map((elder) => <option key={elder.id} value={elder.id}>{elder.name}</option>)}</select></Field>
           </div>
           <div style={{ overflowX: "auto" }}>
-            <table style={css.table}>
+            <table style={{ ...css.table, minWidth: 560 }}>
               <thead><tr>{["Data", "Idoso", "Cuidadora", "Serviço", "Período", "Glicose"].map((label) => <th key={label} style={css.th}>{label}</th>)}</tr></thead>
               <tbody>
                 {measurementReport.items.length === 0 && <tr><td colSpan={6} style={{ ...css.td, color: G.muted, textAlign: "center", padding: 24 }}>Nenhum lançamento por idoso encontrado</td></tr>}
@@ -119,7 +119,7 @@ export default function ReportsPage({ caregivers, elders }) {
             </table>
           </div>
         </div>
-        <div style={css.card}>
+        <div style={{ ...css.card, minWidth: 0 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center", marginBottom: 12, flexWrap: "wrap" }}>
             <h2 style={{ ...css.h2, margin: 0 }}>Pagamento por Cuidadora</h2>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -133,7 +133,7 @@ export default function ReportsPage({ caregivers, elders }) {
             <Field label="Cuidadora"><select style={css.select} value={paymentFilter.caregiver_id} onChange={(event) => setPaymentFilter({ ...paymentFilter, caregiver_id: event.target.value })}><option value="">Todas</option>{caregivers.map((caregiver) => <option key={caregiver.id} value={caregiver.id}>{caregiver.name}</option>)}</select></Field>
           </div>
           <div style={{ overflowX: "auto", marginBottom: 16 }}>
-            <table style={css.table}>
+            <table style={{ ...css.table, minWidth: 340 }}>
               <thead><tr>{["Cuidadora", "PIX", "Total"].map((label) => <th key={label} style={css.th}>{label}</th>)}</tr></thead>
               <tbody>
                 {paymentReport.summary.length === 0 && <tr><td colSpan={3} style={{ ...css.td, color: G.muted, textAlign: "center", padding: 24 }}>Nenhum pagamento pendente encontrado</td></tr>}
@@ -146,7 +146,7 @@ export default function ReportsPage({ caregivers, elders }) {
             <button style={css.btnSm(G.purple)} onClick={() => downloadCsv("relatorio-pagamentos-itens.csv", ["Data", "Cuidadora", "Lançamento", "Valor"], paymentItemRows)}>CSV Itens</button>
           </div>
           <div style={{ overflowX: "auto" }}>
-            <table style={css.table}>
+            <table style={{ ...css.table, minWidth: 420 }}>
               <thead><tr>{["Data", "Cuidadora", "Lançamento", "Valor"].map((label) => <th key={label} style={css.th}>{label}</th>)}</tr></thead>
               <tbody>
                 {paymentReport.items.length === 0 && <tr><td colSpan={4} style={{ ...css.td, color: G.muted, textAlign: "center", padding: 24 }}>Nenhum item pendente encontrado</td></tr>}
