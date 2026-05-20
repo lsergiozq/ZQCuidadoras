@@ -4,13 +4,20 @@ import { G, css, useMobile } from "../app/shared";
 
 export function InstallBanner() {
   const isMobile = useMobile();
-  const [prompt, setPrompt] = useState(null);
+  const [prompt, setPrompt] = useState(() => window.__pwaInstallPrompt || null);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    const handler = (e) => { e.preventDefault(); setPrompt(e); };
-    window.addEventListener("beforeinstallprompt", handler);
-    return () => window.removeEventListener("beforeinstallprompt", handler);
+    // Evento nativo — caso o componente monte antes do disparo
+    const onNative = (e) => { e.preventDefault(); window.__pwaInstallPrompt = e; setPrompt(e); };
+    // Evento customizado — disparado pelo main.jsx quando o evento já foi capturado
+    const onReady = () => { if (window.__pwaInstallPrompt) setPrompt(window.__pwaInstallPrompt); };
+    window.addEventListener("beforeinstallprompt", onNative);
+    window.addEventListener("pwainstallready", onReady);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onNative);
+      window.removeEventListener("pwainstallready", onReady);
+    };
   }, []);
 
   if (!prompt || dismissed || !isMobile) return null;

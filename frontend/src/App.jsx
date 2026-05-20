@@ -68,6 +68,7 @@ export default function App() {
   if (!isAuthenticated) {
     return (
       <MobileCtx.Provider value={isMobile}>
+        <InstallBanner />
         <LoginPage onLogin={(nextSession) => setSessionState(nextSession)} />
       </MobileCtx.Provider>
     );
@@ -77,6 +78,7 @@ export default function App() {
     return (
       <MobileCtx.Provider value={isMobile}>
         <UpdateBanner />
+        <InstallBanner />
         <CaregiverPortalPage
           session={session}
           dashboard={caregiverData.dashboard}
