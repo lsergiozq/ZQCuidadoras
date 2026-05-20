@@ -1,6 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const withRetry = async (fn, maxAttempts = 4, delayMs = 2500) => {
+  let lastError;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts - 1) await sleep(delayMs);
+    }
+  }
+  throw lastError;
+};
+
 export function useData(enabled) {
   const [caregivers, setCaregivers] = useState([]);
   const [shifts, setShifts] = useState([]);
@@ -18,13 +33,15 @@ export function useData(enabled) {
     }
     try {
       setError("");
-      const [caregiverList, shiftList, extraList, elderList, serviceTypeList] = await Promise.all([
-        api.get("/caregivers"),
-        api.get("/shifts"),
-        api.get("/extra-charges"),
-        api.get("/elders"),
-        api.get("/service-types"),
-      ]);
+      const [caregiverList, shiftList, extraList, elderList, serviceTypeList] = await withRetry(() =>
+        Promise.all([
+          api.get("/caregivers"),
+          api.get("/shifts"),
+          api.get("/extra-charges"),
+          api.get("/elders"),
+          api.get("/service-types"),
+        ])
+      );
       setCaregivers(caregiverList);
       setShifts(shiftList);
       setExtras(extraList);
@@ -69,11 +86,13 @@ export function useCaregiverData(enabled) {
     setLoading(true);
     try {
       setError("");
-      const [dashboardData, elderList, serviceTypeList] = await Promise.all([
-        api.get("/caregiver/dashboard"),
-        api.get("/elders?active_only=true"),
-        api.get("/service-types?active_only=true"),
-      ]);
+      const [dashboardData, elderList, serviceTypeList] = await withRetry(() =>
+        Promise.all([
+          api.get("/caregiver/dashboard"),
+          api.get("/elders?active_only=true"),
+          api.get("/service-types?active_only=true"),
+        ])
+      );
       setDashboard(dashboardData);
       setElders(elderList);
       setServiceTypes(serviceTypeList);

@@ -373,7 +373,10 @@ export default function CaregiverPortalPage({ session, dashboard, elders, servic
   return (
     <div style={css.page}>
       <div style={css.topbar}>
-        <span style={css.logo}>💊 ZQCuidadoras</span>
+        <div style={{ ...css.logo, display: "flex", alignItems: "center", gap: 8 }}>
+          <img src="/icon-192x192.png" alt="" style={{ width: 28, height: 28, borderRadius: 7 }} />
+          ZQCuidadoras
+        </div>
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{ fontSize: 12, color: G.muted }}>👤 {displayName}</span>
           <button onClick={onLogout} style={{ ...css.btnSm(G.red) }}>Sair</button>

@@ -31,7 +31,7 @@ export default function LoginPage({ onLogin }) {
     <div style={{ minHeight: "100vh", background: G.bg, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
       <div style={{ width: "100%", maxWidth: 380 }}>
         <div style={{ textAlign: "center", marginBottom: 32 }}>
-          <div style={{ fontSize: 48, marginBottom: 8 }}>💊</div>
+          <img src="/icon-192x192.png" alt="" style={{ width: 72, height: 72, borderRadius: 18, marginBottom: 8 }} />
           <div style={{ fontSize: 26, fontWeight: 800, color: G.accent, letterSpacing: "-0.5px" }}>ZQCuidadoras</div>
           <div style={{ fontSize: 13, color: G.muted, marginTop: 6 }}>Controle de despesas com cuidadoras</div>
         </div>
