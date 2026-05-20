@@ -31,8 +31,8 @@ load_dotenv(os.path.join(PROJECT_ROOT, ".env"))
 load_dotenv(os.path.join(BACKEND_DIR, ".env"), override=True)
 
 
-DB_CONNECT_TIMEOUT = float(os.getenv("DB_CONNECT_TIMEOUT_SECONDS", "5"))
-DB_POOL_TIMEOUT = float(os.getenv("DB_POOL_TIMEOUT_SECONDS", "10"))
+DB_CONNECT_TIMEOUT = float(os.getenv("DB_CONNECT_TIMEOUT_SECONDS", "20"))
+DB_POOL_TIMEOUT = float(os.getenv("DB_POOL_TIMEOUT_SECONDS", "25"))
 
 
 def with_connect_timeout(database_url: str) -> str:

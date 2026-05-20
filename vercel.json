@@ -25,5 +25,11 @@
       "source": "/:path((?!api/).*)",
       "destination": "/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/health",
+      "schedule": "0 * * * *"
+    }
   ]
 }

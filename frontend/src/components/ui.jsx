@@ -39,28 +39,16 @@ export function InstallBanner() {
 }
 
 export function UpdateBanner() {
-  const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW();
-  if (!needRefresh) return null;
-  return (
-    <div style={{
-      position: "fixed", top: 56, left: 0, right: 0, zIndex: 300,
-      background: G.accent, color: "#fff",
-      display: "flex", alignItems: "center", justifyContent: "center", gap: 12,
-      padding: "10px 16px", fontSize: 13, fontWeight: 500,
-    }}>
-      <span>🔄 Nova versão disponível!</span>
-      <button
-        onClick={() => updateServiceWorker(true)}
-        style={{
-          background: "#ffffff33", border: "1px solid #ffffff55",
-          color: "#fff", borderRadius: 6, padding: "4px 12px",
-          fontSize: 12, fontWeight: 700, cursor: "pointer",
-        }}
-      >
-        Atualizar
-      </button>
-    </div>
-  );
+  // Com registerType:'autoUpdate', o SW já faz skipWaiting sozinho.
+  // Quando o novo SW assume o controle, 'controllerchange' é disparado
+  // e recarregamos a página para servir os novos assets do cache.
+  useRegisterSW();
+  useEffect(() => {
+    const reload = () => window.location.reload();
+    navigator.serviceWorker?.addEventListener("controllerchange", reload);
+    return () => navigator.serviceWorker?.removeEventListener("controllerchange", reload);
+  }, []);
+  return null;
 }
 
 export function Field({ label, children }) {
