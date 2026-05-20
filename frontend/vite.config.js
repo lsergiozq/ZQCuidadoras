@@ -10,7 +10,8 @@ export default defineConfig({
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,ico,svg}'],
+        globIgnores: ['**/icon-*.png'],
         navigateFallback: '/index.html',
         runtimeCaching: [
           {
@@ -22,6 +23,8 @@ export default defineConfig({
       manifest: {
         name: 'ZQCuidadoras',
         short_name: 'ZQCuidadoras',
+        start_url: '/',
+        scope: '/',
         theme_color: '#181d27',
         background_color: '#0f1117',
         display: 'standalone',

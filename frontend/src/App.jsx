@@ -68,6 +68,7 @@ export default function App() {
   if (!isAuthenticated) {
     return (
       <MobileCtx.Provider value={isMobile}>
+        <UpdateBanner />
         <InstallBanner />
         <LoginPage onLogin={(nextSession) => setSessionState(nextSession)} />
       </MobileCtx.Provider>
