@@ -10,8 +10,11 @@ export default defineConfig({
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
-        globPatterns: ['**/*.{js,css,html,ico,svg}'],
-        globIgnores: ['**/icon-*.png'],
+        cleanupOutdatedCaches: true,
+        // Inclui os PNGs (logo/ícones) no precache versionado do Workbox.
+        // Assim, cada troca de logo gera uma nova revisão -> novo service worker
+        // -> a logo atualiza sozinha no desktop (F5) e no celular, sem Ctrl+F5.
+        globPatterns: ['**/*.{js,css,html,ico,svg,png}'],
         navigateFallback: '/index.html',
         runtimeCaching: [
           {
