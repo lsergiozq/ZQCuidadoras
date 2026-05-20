@@ -15,9 +15,25 @@ import CaregiverPortalPage from "./pages/CaregiverPortalPage";
 import MedicationPage from "./pages/MedicationPage";
 import SeparacaoPage from "./pages/SeparacaoPage";
 
+const VALID_TABS = TABS.map(([id]) => id);
+const getTabFromHash = () => {
+  const hash = window.location.hash.replace(/^#\/?/, "");
+  return VALID_TABS.includes(hash) ? hash : "dash";
+};
+
 export default function App() {
   const isMobile = useIsMobile();
-  const [tab, setTab] = useState("dash");
+  const [tab, setTabState] = useState(getTabFromHash);
+  const setTab = (id) => {
+    window.location.hash = id;
+    setTabState(id);
+  };
+
+  useEffect(() => {
+    const onHashChange = () => setTabState(getTabFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
   const [session, setSessionState] = useState(getSession);
   const isAuthenticated = Boolean(session && getToken());
   const isAdmin = session?.role !== "caregiver";

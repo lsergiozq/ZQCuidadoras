@@ -2621,6 +2621,11 @@ if os.path.isdir(_fe):
     async def serve_spa(full_path: str = ""):
         if any(full_path.startswith(prefix) for prefix in _api_prefixes):
             raise HTTPException(status_code=404)
+        # Serve static files directly (manifest.webmanifest, sw.js, icons, etc.)
+        if full_path:
+            static_file = os.path.join(_fe, full_path)
+            if os.path.isfile(static_file):
+                return FileResponse(static_file)
         index = os.path.join(_fe, "index.html")
         if os.path.exists(index):
             return FileResponse(index)

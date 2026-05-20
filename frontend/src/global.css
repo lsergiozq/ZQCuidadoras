@@ -56,8 +56,3 @@ table {
   border-spacing: 0;
 }
 
-@media (max-width: 699px) {
-  body {
-    overflow-x: hidden;
-  }
-}
