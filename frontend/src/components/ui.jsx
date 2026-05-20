@@ -2,25 +2,50 @@ import { useEffect, useState } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { G, css, useMobile } from "../app/shared";
 
+function isAppInstalled() {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia?.("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  );
+}
+
 export function InstallBanner() {
   const isMobile = useMobile();
   const [prompt, setPrompt] = useState(() => window.__pwaInstallPrompt || null);
   const [dismissed, setDismissed] = useState(false);
+  // Fallback: o Chrome só dispara 'beforeinstallprompt' quando quer (heurística
+  // de engajamento, e fica suprimido se o usuário já recusou antes). Quando ele
+  // não dispara, mostramos instruções manuais para o app continuar instalável.
+  const [showHint, setShowHint] = useState(false);
 
   useEffect(() => {
     // Evento nativo — caso o componente monte antes do disparo
     const onNative = (e) => { e.preventDefault(); window.__pwaInstallPrompt = e; setPrompt(e); };
     // Evento customizado — disparado pelo main.jsx quando o evento já foi capturado
     const onReady = () => { if (window.__pwaInstallPrompt) setPrompt(window.__pwaInstallPrompt); };
+    // Quando o app é instalado, escondemos o banner e limpamos o prompt guardado.
+    const onInstalled = () => { window.__pwaInstallPrompt = null; setPrompt(null); setDismissed(true); };
     window.addEventListener("beforeinstallprompt", onNative);
     window.addEventListener("pwainstallready", onReady);
+    window.addEventListener("appinstalled", onInstalled);
     return () => {
       window.removeEventListener("beforeinstallprompt", onNative);
       window.removeEventListener("pwainstallready", onReady);
+      window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
 
-  if (!prompt || dismissed || !isMobile) return null;
+  useEffect(() => {
+    if (!isMobile || isAppInstalled()) return;
+    const t = setTimeout(() => {
+      if (!window.__pwaInstallPrompt) setShowHint(true);
+    }, 4000);
+    return () => clearTimeout(t);
+  }, [isMobile]);
+
+  if (!isMobile || dismissed || isAppInstalled()) return null;
+  if (!prompt && !showHint) return null;
 
   const install = async () => {
     prompt.prompt();
@@ -37,9 +62,15 @@ export function InstallBanner() {
       <img src="/icon-192x192.png" alt="" style={{ width: 44, height: 44, borderRadius: 10, flexShrink: 0 }} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontWeight: 700, fontSize: 14 }}>Instalar ZQCuidadoras</div>
-        <div style={{ color: G.muted, fontSize: 12, marginTop: 2 }}>Adicione à tela inicial para acesso rápido</div>
+        <div style={{ color: G.muted, fontSize: 12, marginTop: 2 }}>
+          {prompt
+            ? "Adicione à tela inicial para acesso rápido"
+            : "Abra o menu (⋮) do Chrome e toque em “Instalar app”"}
+        </div>
       </div>
-      <button onClick={install} style={{ ...css.btn(), fontSize: 13, padding: "8px 14px", flexShrink: 0 }}>Instalar</button>
+      {prompt && (
+        <button onClick={install} style={{ ...css.btn(), fontSize: 13, padding: "8px 14px", flexShrink: 0 }}>Instalar</button>
+      )}
       <button onClick={() => setDismissed(true)} style={{ background: "none", border: "none", color: G.muted, fontSize: 24, cursor: "pointer", lineHeight: 1, padding: "0 2px", flexShrink: 0 }}>×</button>
     </div>
   );
