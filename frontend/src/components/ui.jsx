@@ -1,6 +1,42 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { G, css, useMobile } from "../app/shared";
+
+export function InstallBanner() {
+  const isMobile = useMobile();
+  const [prompt, setPrompt] = useState(null);
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    const handler = (e) => { e.preventDefault(); setPrompt(e); };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
+  if (!prompt || dismissed || !isMobile) return null;
+
+  const install = async () => {
+    prompt.prompt();
+    await prompt.userChoice;
+    setPrompt(null);
+  };
+
+  return (
+    <div style={{
+      position: "fixed", top: 56, left: 0, right: 0, zIndex: 290,
+      background: G.card, borderBottom: `1px solid ${G.cardBorder}`,
+      display: "flex", alignItems: "center", gap: 12, padding: "12px 16px",
+    }}>
+      <img src="/icon-192x192.png" alt="" style={{ width: 44, height: 44, borderRadius: 10, flexShrink: 0 }} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontWeight: 700, fontSize: 14 }}>Instalar ZQCuidadoras</div>
+        <div style={{ color: G.muted, fontSize: 12, marginTop: 2 }}>Adicione à tela inicial para acesso rápido</div>
+      </div>
+      <button onClick={install} style={{ ...css.btn(), fontSize: 13, padding: "8px 14px", flexShrink: 0 }}>Instalar</button>
+      <button onClick={() => setDismissed(true)} style={{ background: "none", border: "none", color: G.muted, fontSize: 24, cursor: "pointer", lineHeight: 1, padding: "0 2px", flexShrink: 0 }}>×</button>
+    </div>
+  );
+}
 
 export function UpdateBanner() {
   const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW();

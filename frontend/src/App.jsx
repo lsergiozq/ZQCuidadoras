@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { MobileCtx, G, css, useIsMobile } from "./app/shared";
 import { AUTH_CHANGED_EVENT, clearSession, getSession, getToken } from "./app/auth";
 import { useCaregiverData, useData } from "./app/hooks";
-import { BottomNav, ErrorBanner, UpdateBanner, TABS } from "./components/ui";
+import { BottomNav, ErrorBanner, InstallBanner, UpdateBanner, TABS } from "./components/ui";
 import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
 import CalendarPage from "./pages/CalendarPage";
@@ -99,7 +99,10 @@ export default function App() {
     <MobileCtx.Provider value={isMobile}>
       <div style={css.page}>
         <div style={css.topbar}>
-          <span style={css.logo}>💊 ZQCuidadoras</span>
+          <div style={{ ...css.logo, display: "flex", alignItems: "center", gap: 8 }}>
+            <img src="/icon-192x192.png" alt="" style={{ width: 28, height: 28, borderRadius: 7 }} />
+            ZQCuidadoras
+          </div>
           {isMobile ? (
             <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ fontSize: 12, color: G.muted }}>👤 {displayName}</span>
@@ -134,6 +137,7 @@ export default function App() {
         </div>
 
         <UpdateBanner />
+        <InstallBanner />
         <main style={isMobile ? css.mainMobile : css.main}>
           <ErrorBanner msg={error} />
           {tab === "dash" && <DashboardPage caregivers={caregivers} shifts={shifts} extras={extras} />}
